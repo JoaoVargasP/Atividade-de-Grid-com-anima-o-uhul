@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Grid</title>
+<style>
+* {
+  margin: 0;
+  padding: 0;
+}
+
+.container {
+  display: grid;
+  grid-template-areas:
+    "cabecalho cabecalho"
+    "menu conteudo"
+    "rodape rodape";
+  grid-template-columns: 200px 1fr;
+  grid-template-rows: 80px 1fr 60px;
+  height: 100vh;
+}
+
+header {
+  grid-area: cabecalho;
+  background: #333;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: baixo 1s ease;
+}
+
+aside {
+  grid-area: menu;
+  background: #444;
+  padding: 20px;
+  z-index: 2;
+
+  animation: baixo 1s ease;
+}
+
+main {
+  grid-area: conteudo;
+  padding: 20px;
+
+  animation: baixo 1s ease;
+}
+
+footer {
+  grid-area: rodape;
+  background: #333;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  animation: baixo 1s ease;
+}
+
+.menu ul {
+  list-style: none;
+}
+
+.menu li {
+  margin: 15px 0;
+}
+
+.menu a {
+  color: white;
+  text-decoration: none;
+  padding: 10px;
+  display: block;
+  position: relative;
+  transition: 0.3s;
+}
+
+.menu a::before {
+  content: "> ";
+  color: black;
+}
+
+.menu a:hover {
+  background: gray;
+  padding-left: 20px;
+}
+
+@keyframes baixo {
+  from {
+    transform: translateY(-100%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+
+.box {
+  width: 100px;
+  height: 100px;
+  background: crimson;
+  margin-top: 20px;
+
+  animation: cortamanho 2s infinite;
+}
+
+@keyframes cortamanho {
+  0% {
+    background: red;
+  }
+  50% {
+    background: orange;
+    transform: scale(1.5);
+  }
+  100% {
+    background: red;
+    transform: scale(1);
+  }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>Cabeçalho</h1>
+  </header>
+
+  <aside class="menu">
+    <ul>
+      <li><a href="#">Início</a></li>
+      <li><a href="#">Sobre</a></li>
+      <li><a href="#">Serviços</a></li>
+      <li><a href="#">Contato</a></li>
+    </ul>
+  </aside>
+
+  <main>
+    <h2>Conteudo</h2>
+    <p>conteudo</p>
+
+    <div class="box"></div>
+  </main>
+
+  <footer>
+    <p>Rodapé</p>
+  </footer>
+</div>
+
+</body>
+</html>
